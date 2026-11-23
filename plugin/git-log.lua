@@ -122,7 +122,7 @@ local function get_commits(cwd)
     local lines = vim.split(vim.trim(commit), '\n')
     -- Append ... if there is a body to the commit
     if #lines > 3 then
-      lines[2] = lines[2] .. '...'
+      lines[2] = lines[2] .. ' ···'
     end
     vim.list_extend(commits, vim.list_slice(lines, 1, 3))
     -- New line
