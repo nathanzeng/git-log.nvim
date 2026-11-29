@@ -200,14 +200,8 @@ vim.api.nvim_create_autocmd('FileType', {
       vim.cmd(([[DiffviewOpen %s~1...%s]]):format(commit_hash, commit_hash))
     end, { desc = 'View diff', buf = 0 })
 
-    vim.keymap.set('n', 'gx', function()
-      local commit_hash = vim.api.nvim_get_current_line()
-
-      -- TODO: needs error handling
-      vim.system({ 'gh', 'browse', commit_hash })
-    end, { desc = 'View diff', buf = 0 })
-
     -- TODO: also needs error handling
+    -- TODO: seem to need to hit q twice to close the floating window once in there
     vim.keymap.set('n', 'K', function()
       local commit_hash = vim.api.nvim_get_current_line()
       local long_description = vim
