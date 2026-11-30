@@ -108,7 +108,10 @@ end
 local function get_commits(cwd)
   local result = vim
     -- Commits are separated with NUL byte %x00 because git commit messages cannot contain them
-    .system({ 'git', 'log', '--format=%H%n%s%n%an | %ah%n%b%x00', '-n', '50' }, { cwd = cwd, text = true })
+    .system(
+      { 'git', 'log', '--format=%H%n%s%n%an | %ah%n%b%x00', '-n', '150' },
+      { cwd = cwd, text = true }
+    )
     :wait()
 
   if result.code ~= 0 then
